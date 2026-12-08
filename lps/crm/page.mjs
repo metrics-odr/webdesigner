@@ -102,15 +102,9 @@ ${ctaBlock('d1-hero', { micro: true })}
 <li>${ck}Conexão guiada, passo a passo</li>
 </ul>
 </div>
-<div class="ha" data-par role="img" aria-label="Conversa de WhatsApp ao lado do funil de vendas do Luma Chat, com a etiqueta de origem do anúncio">
-<div class="l l1" data-d="7"><div class="kbw"><div class="in">${bar}<div class="ui"><div class="kb">${heroKb}</div></div></div></div></div>
-<div class="l l2" data-d="-13"><div class="ph"><div class="ph-s">
-<div class="ph-h"><span class="av">C</span>Camila Duarte</div>
-<div class="ph-b">
-<div class="bb in a" style="--t:.4s">Oi! Vi o anúncio da turma de março. Ainda tem vaga?<small>22:14</small></div>
-<div class="sl"><div class="ty"><i></i><i></i><i></i></div><div class="bb out">Oi, Camila! Tem sim. Posso te explicar como funciona?</div></div>
-</div><div class="ph-i"></div></div></div></div>
-<div class="l l3" data-d="-20"><div class="tag"><span class="mg">${ic('mega')}</span><div><b>Origem do lead</b><span>Anúncio · clique para WhatsApp</span><code>utm_source: meta</code></div></div></div>
+<div class="ha" data-par >
+<div class="l l1" data-d="7"><img class="hk" src="${AS}/prints/editadas/10-funil-kanban-desktop.webp" width="1911" height="897" alt="Funil de vendas do Luma Chat com os cards de cada etapa" fetchpriority="high" decoding="async"></div>
+<div class="l l2" data-d="-13"><img class="hp" src="${AS}/prints/editadas/02-caixa-de-entrada-conversa.webp" width="780" height="1296" alt="Conversa de WhatsApp aberta na caixa de entrada do Luma Chat" fetchpriority="high" decoding="async"></div>
 </div>
 </div>
 </section>`;
@@ -173,34 +167,19 @@ ${ctaBlock('d3', { cls: 'c' })}
 </section>`;
 
   /* ---------- Dobra 4 + IMG-04 ---------- */
-  const m04a = mk(
-    'Tela de canais do Luma Chat com número conectado',
-    SMALL,
-    `${bar}<div class="ui" style="flex-direction:column;padding:1.1em;gap:.8em">
-<div class="rw"><b style="font-size:1.15em">Canais</b><span class="bt">Conectar com a Meta</span></div>
-<div class="pn rw" style="gap:.8em"><span class="av">A</span><div style="flex:1;min-width:0"><b>Atelier Demo</b><div class="m2">+55 11 9XXXX-0000</div><div class="m2">ID da conta ••••••••••</div></div><span class="chip g">Conectado</span></div>
-<div class="pn"><span class="chip v">Coexistência</span><div class="m2" style="margin-top:.5em">Número no aplicativo e no Luma</div></div>
-</div>`,
-  );
-  const m04b = mk(
-    'Caixa de entrada com uma conversa nova e o card criado',
-    SMALL,
-    `${bar}<div class="ui">
-<div style="width:9.6em;background:#fff;border-right:1px solid var(--ln);padding:.4em;font-size:.82em">${convs.slice(0, 5).map((c, i) => ci(c, i === 0)).join('')}</div>
-<div style="flex:1;min-width:0;background:#f3efe8;padding:.7em;display:flex;flex-direction:column;gap:.5em;font-size:.85em"><div class="bb in">Oi! Vi o anúncio da turma de março. Ainda tem vaga?<small>22:14</small></div></div>
-<div style="width:9.6em;background:#fff;border-left:1px solid var(--ln);padding:.7em;font-size:.85em"><b>Camila Duarte</b><div class="m2">+55 11 9XXXX-0000</div><span class="lbl" style="margin-top:.8em">Funil Vendas</span><span class="chip v">Novo lead</span><span class="chip" style="margin-top:.4em">Veio do anúncio</span></div>
-</div><div class="an" style="right:1em;top:15em;flex-direction:row-reverse">Card criado automaticamente</div>`,
-  );
+  /* prints reais do produto (conta demo anonimizada), versões desktop e mobile */
+  const PR = `${AS}/prints/editadas`;
+  const shot = (alt, d, m, cls = '') =>
+    `<figure class="shot ${cls}"><picture><source media="(min-width:700px)" srcset="${PR}/${d[0]}.webp" width="${d[1]}" height="${d[2]}"><img src="${PR}/${m[0]}.webp" width="${m[1]}" height="${m[2]}" alt="${alt}" loading="lazy" decoding="async"></picture></figure>`;
+  const m04a = shot('Tela de canais do Luma Chat com número conectado', ['04-canais-whatsapp-card', 1590, 740], ['04-canais-whatsapp-canal', 780, 1000]);
+  const m04b = shot('Caixa de entrada do Luma Chat com a conversa nova e a ficha do contato', ['02-caixa-de-entrada-desktop', 1650, 902], ['02-caixa-de-entrada-conversa', 780, 1296]);
+  const m04c = shot('Tela de gatilhos por etapa do funil', ['07-gatilhos-por-etapa-desktop', 1595, 891], ['07-gatilhos-por-etapa-mobile', 780, 1612]);
+  const m05 = shot('Caixa de entrada do Luma Chat com conversa aberta e aviso de janela de 24 horas', ['03-janela-24h-desktop', 1188, 904], ['03-janela-24h-conversa', 780, 1544]);
+  const m07 = shot('Funil kanban do Luma Chat com as etapas e o valor de cada coluna', ['10-funil-kanban-desktop', 1911, 897], ['10-funil-kanban-desktop', 1911, 897], 'scr');
+  const m08 = shot('Ficha de contato com funil, etapa, valor, e-mail e tags', ['02-caixa-de-entrada-ficha', 340, 780], ['02-caixa-de-entrada-ficha', 340, 780], 'ficha');
+  const m10 = shot('Editor visual de automação com blocos de mensagem e espera', ['01-editor-automacao-canvas', 1342, 730], ['01-editor-automacao-mobile', 720, 1760]);
+  const m12 = shot('Transmissão com template e fluxo de mensagens depois do envio', ['09-transmissao-fluxo-desktop', 1630, 905], ['09-transmissao-fluxo-mobile', 780, 2678]);
   const trig = (col, when, then) => `<div class="col" style="align-self:stretch"><h4>${col}</h4><div class="pn" style="padding:.6em;font-size:.85em"><span class="lbl">Gatilho</span>${when}<div style="color:var(--v);font-weight:700;margin-top:.3em">→ ${then}</div></div></div>`;
-  const m04c = mk(
-    'Quadro de gatilhos por etapa do funil',
-    SMALL,
-    `${bar}<div class="ui"><div class="kb" style="padding:.7em;gap:.5em">
-${trig('Novo lead', 'Criado nesta etapa', 'webhook de saída')}
-${trig('Proposta', 'Movido para esta etapa', 'adicionar tag "Lead quente"')}
-${trig('Call agendada', 'Está há mais de 24 h', 'iniciar automação')}
-</div></div>`,
-  );
   const d4 = `
 <section class="s" id="como-funciona">
 <div class="w">
@@ -215,28 +194,6 @@ ${ctaBlock('d4', { cls: 'c' })}
 </section>`;
 
   /* ---------- Dobra 5 ---------- */
-  const m05 = mk(
-    'Caixa de entrada do Luma Chat com conversa aberta, nota interna e botões de assumir e resolver',
-    '--cx:14;--cy:0;',
-    `${bar}<div class="ui">
-<div style="width:15em;background:#fff;border-right:1px solid var(--ln);padding:.7em"><div style="display:flex;gap:.3em;margin-bottom:.6em;font-size:.9em"><span class="chip v">Abertas</span><span class="chip">Pendentes</span><span class="chip">Resolvidas</span></div>${convs.map((c, i) => ci(c, i === 0)).join('')}</div>
-<div style="width:36em;display:flex;flex-direction:column;background:#f3efe8;position:relative">
-<div class="rw" style="background:#fff;padding:.7em 1em;border-bottom:1px solid var(--ln)"><div style="display:flex;gap:.6em;align-items:center"><span class="av">C</span><div><b>Camila Duarte</b><div class="m2">Atendente: Paula</div></div></div><div style="display:flex;gap:.3em;font-size:.9em"><span class="bt">Assumir</span><span class="bt lt">Pendente</span><span class="bt lt">Resolver</span></div></div>
-<div style="padding:1em;display:flex;flex-direction:column;gap:.6em;flex:1">
-<div class="bb in">Oi! Vi o anúncio da turma de março. Ainda tem vaga?<small>22:14</small></div>
-<div class="bb in au"><i></i><u></u><span class="m2">0:14</span></div>
-<div class="bb out">Oi, Camila! Tem sim. Posso te explicar como funciona?<small>22:16</small></div>
-<div class="bb note"><b>Nota interna · só a equipe vê</b>Ligar quando abrir a turma de março</div>
-</div>
-<div style="padding:.7em 1em;background:#fff;border-top:1px solid var(--ln)" class="rw"><div class="inp" style="flex:1;color:#9a9aab">Escreva uma mensagem…</div><span class="bt">Enviar</span></div>
-</div>
-<div style="width:13em;background:#fff;border-left:1px solid var(--ln);padding:.9em"><b>Camila Duarte</b><div class="m2">+55 11 9XXXX-0000</div><span class="lbl" style="margin-top:1em">Tags</span><span class="chip v">Lead quente</span> <span class="chip">Veio do anúncio</span><span class="lbl" style="margin-top:1em">Funil Vendas</span><span class="chip o">Novo lead</span></div>
-</div>
-${an(36,23.1,'Nota interna: só a equipe vê')}
-${an(36,0.3,'Assumir pausa a automação')}
-<div class="ins" style="left:34.44em;top:30.56em;width:17em;font-size:.9em"><div class="m2" style="color:#b35a10;font-weight:700">Janela de 24 h fechada</div><div class="m2" style="margin:.3em 0 .6em">Fora da janela, envie um template aprovado.</div><span class="bt">Enviar template</span></div>
-${an(17.4,30.6,'Janela de 24 h')}`,
-  );
   const d5a = `
 <div class="fb">
 <div class="rv"><h3>Todas as conversas num lugar só</h3>
@@ -257,17 +214,6 @@ ${an(17.4,30.6,'Janela de 24 h')}`,
 </div></div>
 </div>`;
 
-  const m07 = mk(
-    'Funil kanban do Luma Chat com cartão sendo arrastado entre etapas',
-    '--cx:20;--cy:0;',
-    `${bar}<div class="ui" style="flex-direction:column"><div class="rw" style="padding:.7em .9em;border-bottom:1px solid var(--ln);background:#fff"><div style="display:flex;gap:.5em"><span class="bt">Novo card</span><span class="bt lt">Configurar Etapas</span><span class="bt lt">Gatilhos</span></div><span class="bt lt">Opções</span></div>
-<div class="kb" style="flex:1;height:auto">
-${kcol('Novo lead', [[497], [890], [297]])}${kcol('Em conversa', [[1500], [990], [1800], [497]])}${kcol('Proposta', [[2400, 'Marcos Lemos', 'ghost'], [1200], [890]])}${kcol('Call agendada', [[1800], [990]])}${kcol('Ganho', [[1500], [1200]])}${kcol('Perdido', [[297], [497]])}
-</div></div>
-<div class="drag" style="left:22.7em;top:10.45em;width:8.2em"><b>Marcos Lemos</b><span>R$ 2.400</span></div>
-${an(33.2,19.6,'Cada movimento grava o histórico')}
-<div class="ins" style="left:39em;top:23em;width:20em"><div class="lbl">Mover para Ganho</div><b>Valor final</b><div class="inp" style="margin:.5em 0">R$ 2.400,00</div><span class="bt">Confirmar</span></div>`,
-  );
   const d5c = `
 <div class="fb">
 <div class="rv"><h3>Um funil por processo, com o valor de cada etapa à vista</h3>
@@ -275,20 +221,6 @@ ${an(33.2,19.6,'Cada movimento grava o histórico')}
 <div class="rv" style="--i:2">${m07}</div>
 </div>`;
 
-  const m08 = mk(
-    'Ficha de contato com tags, campos personalizados e histórico de ações',
-    '--ar:16/9;',
-    `${bar}<div class="ui" style="padding:1.1em;gap:1em;background:#fafafc">
-<div style="flex:1;display:flex;flex-direction:column;gap:.9em;min-width:0">
-<div class="pn rw" style="justify-content:flex-start;gap:1em"><span class="av" style="width:3.4em;height:3.4em;font-size:1.1em">C</span><div><b style="font-size:1.2em">Camila Duarte</b><div class="m2">+55 11 9XXXX-0000</div><div style="margin-top:.4em"><span class="chip v">Lead quente</span> <span class="chip v">Veio do anúncio</span></div></div></div>
-<div class="pn"><span class="lbl">Formulário Turma Março</span><div class="fld"><b>Já fotografa?</b><span>Sim, iniciante</span></div><div class="fld"><b>Cidade</b><span>Recife</span></div><div class="fld"><b>Melhor horário</b><span>Noite</span></div></div>
-<div class="pn"><span class="lbl">Origem do lead</span><div class="fld"><b>utm_source</b><span>meta</span></div><div class="fld"><b>utm_campaign</b><span>turma-marco</span></div></div>
-</div>
-<div class="pn hp"><span class="lbl">Histórico de ações</span>
-<div class="hist">Contato criado<span>12/03 · 22:14</span></div><div class="hist">Virou lead no funil<span>12/03 · 22:14</span></div><div class="hist">Tag aplicada: Lead quente<span>12/03 · 22:20</span></div><div class="hist">Etapa movida: Novo lead → Em conversa<span>13/03 · 09:02</span></div><div class="hist">Webhook enviado<span>13/03 · 09:02</span></div><div class="an" style="left:1em;bottom:1em;top:auto">Histórico de tudo, com data e hora</div></div>
-</div>`,
-    'lv c08',
-  );
   const d5d = `
 <div class="fb rev">
 <div class="rv"><h3>Cada contato com histórico, tags e os campos que você criar</h3>
@@ -318,24 +250,6 @@ ${ctaBlock('d5', { cls: 'c' })}
 <div class="arr"><svg viewBox="0 0 150 24" aria-hidden="true"><path class="flow" d="M2 12h138M130 4l10 8-10 8"/></svg>n8n · Make · Zapier · seu sistema</div>
 <div class="code"><span class="mh">{&#10;  "contact": {&#10;    "tracking": {&#10;</span>      <span class="k1">"external_id"</span>: <span class="k2">"c_8f3a…"</span>,&#10;      <span class="k1">"utm_source"</span>: <span class="k2">"meta"</span>,&#10;      <span class="k1">"ctwa_clid"</span>: <span class="k2">"ARAx…"</span>,&#10;      <span class="k1">"fbc"</span>: <span class="k2">"fb.1.1700000000.1234567890"</span>,&#10;      <span class="k1">"fbp"</span>: <span class="k2">"fb.1.1700000000.9876543210"</span>&#10;<span class="mh">    }&#10;  }&#10;}</span></div>&#10;</div></div>`;
 
-  const m10 = mk(
-    'Editor visual de automação com mensagem de dois botões e dois caminhos',
-    '--cx:9;--cy:4;',
-    `${bar}<div style="position:absolute;inset:2.6em 0 0 0;background:#fafafc;background-image:radial-gradient(#dcdde6 1px,transparent 1px);background-size:1.6em 1.6em">
-<svg class="cv" viewBox="0 0 640 374" preserveAspectRatio="none" aria-hidden="true">
-<path class="flow" d="M90 170H120M320 180C355 180 345 83 380 83M320 220C355 220 345 223 380 223M490 83H520M490 223H520"/></svg>
-<div class="blk" style="left:2em;top:15.5em;width:7em;height:3em;border-radius:99px;text-align:center;font-weight:700;padding-top:.55em"><span style="font-size:.95em">Início</span></div>
-<div class="blk g" style="left:12em;top:8em;width:20em;height:21em"><h5>Enviar mensagem</h5><div class="bb in" style="max-width:100%;font-size:.95em">Oi {{primeiro_nome}}, ainda quer garantir sua vaga?</div></div>
-<div style="position:absolute;left:14em;top:17em;width:16em"><span class="bt lt" style="display:block;text-align:center">Quero</span></div>
-<div style="position:absolute;left:14em;top:21em;width:16em"><span class="bt lt" style="display:block;text-align:center">Depois</span></div>
-<div class="blk o" style="left:38em;top:6em;width:11em;height:4.6em"><h5>Etiqueta</h5>Lead quente</div>
-<div class="blk o" style="left:52em;top:6em;width:11em;height:4.6em"><h5>Ação</h5>Chamar atendente</div>
-<div class="blk o" style="left:38em;top:20em;width:11em;height:4.6em"><h5>Esperar</h5>24 h</div>
-<div class="blk g" style="left:52em;top:18.7em;width:11em;height:7.2em"><h5>Enviar mensagem</h5><span style="font-size:.9em">Passando para lembrar da turma de março</span></div>
-<div class="ins dm" style="left:2.35em;top:36.5em;width:17.6em;padding:.6em .8em;font-size:.85em"><b>Para revisar</b><div class="m2" style="color:#1a7f3c;font-weight:600">Nenhum problema encontrado</div></div>
-${an(14,4.4,'Cada botão leva a um caminho')}
-</div>`,
-  );
   const d6b = `
 <div class="fb rev">
 <div class="rv"><h3>Follow-up que não depende de lembrar</h3>
@@ -355,25 +269,11 @@ ${an(14,4.4,'Cada botão leva a um caminho')}
 <div class="ins" style="left:2em;top:30.4em;width:24em"><span class="lbl">Seus templates</span><div class="rw"><span>turma_marco_abertura</span><span class="chip g">Aprovado</span></div></div>
 ${an(27.5,31.7,'Aprovado pela Meta')}`,
   );
-  const m12 = mk(
-    'Montagem de transmissão por tags e relatório de entrega',
-    '--cx:0;--cy:3;--ch:40em;--ar:16/10;',
-    `${bar}<div class="ui" style="flex-direction:column"><div class="rw" style="padding:.7em 1em;background:#fff;border-bottom:1px solid var(--ln)"><b>Nova transmissão</b><span class="bt">Agendar</span></div>
-<div style="padding:1em;display:grid;gap:.8em">
-<div class="pn"><span class="lbl">Público</span>
-<div class="fld"><b>Com TODAS estas tags</b><span><span class="chip v">Lead quente</span></span></div>
-<div class="fld"><b>Sem NENHUMA destas tags</b><span><span class="chip o">Comprou</span></span></div>
-<div style="margin-top:.7em;font-weight:700;color:var(--v)">1.284 contatos receberão</div></div>
-<div class="pn"><span class="lbl">Mensagem</span><div class="inp">Template: turma_marco_abertura</div></div>
-</div></div>
-<div class="ins" style="left:2em;top:26em;width:34em"><span class="lbl">Relatório</span><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.6em"><div class="stat"><b>1.284</b><span>Enviadas</span></div><div class="stat"><b>1.251</b><span>Entregues</span></div><div class="stat"><b>702</b><span>Lidas</span></div><div class="stat"><b>33</b><span>Falhas</span></div></div></div>
-${an(36,14.2,'Quem comprou fica de fora')}`,
-  );
   const d6c = `
 <div class="fb" style="grid-template-columns:1fr;gap:28px">
 <div class="rv" style="max-width:820px"><h3>Dispare para quem importa, não para a base inteira</h3>
 <p>Crie o template, envie para aprovação da Meta e acompanhe o status sem sair do Luma. Monte o público por lista e por tag: inclua "Lead quente", exclua "Comprou". Agende, e veja depois quantas foram enviadas, entregues, lidas e quantas falharam. Cada botão do template pode levar a um caminho diferente. Quem pediu para sair não recebe.</p></div>
-<div class="rv" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">${m11}${m12}</div>
+<div class="rv" style="display:grid;gap:18px;grid-template-columns:minmax(0,1fr)"><div style="max-width:640px;margin-inline:auto;width:100%">${m11}</div>${m12}</div>
 </div>`;
   const d6 = `
 <section class="s" id="dentro-2">

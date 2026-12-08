@@ -411,3 +411,17 @@ h3{font-size:clamp(21px,4.4vw,27px);line-height:1.2}
 .c08 .ui{flex-direction:column}
 .c08 .hp{position:relative;min-height:15em}
 @media(min-width:700px){.c08{--cw:64;--ch:36em}.c08 .ui{flex-direction:row}.c08 .hp{width:23em;flex:none}}
+
+/* prints reais do produto */
+.hk{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:left top;background:#fff;border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh)}
+.hp{display:block;width:100%;height:auto;border:1px solid var(--ln);border-radius:16px;box-shadow:0 24px 50px -14px rgba(22,22,29,.5);background:#fff}
+.shot{margin:0;background:#fff;border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot.scr{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.shot.scr img{min-width:680px}
+.shot.ficha{max-width:340px;margin-inline:auto}
+.shot.wide{grid-column:1/-1}
+.fb{grid-template-columns:minmax(0,1fr)}.fb>*{min-width:0}
+@media(min-width:900px){.fb{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hk{aspect-ratio:auto;height:auto}.l1{width:86%!important}@media(min-width:900px){.l1{top:14%;width:80%!important}.l2{width:30%}}
+@media(min-width:900px){.l1{top:2%;width:96%!important}.l2{width:27%;top:26%;right:-2%}}
