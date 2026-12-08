@@ -1,0 +1,13 @@
+{
+  "name": "lps",
+  "private": true,
+  "type": "module",
+  "description": "Landing pages da Luma Chat, estáticas e minificadas. Cada pasta em ./<slug> vira /<slug> no subdomínio.",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "npx --yes serve dist -l 4173"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
