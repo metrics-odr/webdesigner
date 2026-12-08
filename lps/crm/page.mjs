@@ -1,8 +1,11 @@
 // Gera o HTML da LP "lista de espera" da Luma Chat.
 // Texto: copy v2 (2026-12-08). Imagens do produto: mockups em HTML/CSS com dados fictícios
 // (trocáveis por capturas reais da conta demo, ver README).
-export const APP_URL = 'https://lumachat-crm.vercel.app/login';
-const APP = 'https://lumachat-crm.vercel.app';
+// Modo independente: links absolutos para a plataforma. Modo embutido (build com EMBED_DIR): links relativos
+// (APP_ORIGIN vazio) e imagens em caminho absoluto (ASSETS_PATH), pois a página é servida em /lp sem barra final.
+const APP = process.env.APP_ORIGIN ?? 'https://lumachat-crm.vercel.app';
+const AS = process.env.ASSETS_PATH || './assets';
+export const APP_URL = APP + '/login';
 const CTA_TEXT = 'Quero entrar na lista de espera';
 const MICRO = 'Deixe seus dados e avisamos quando o acesso for liberado.';
 
@@ -400,7 +403,7 @@ ${ctaBlock('d6', { cls: 'c' })}
 <div class="bf" data-par>${tangle}
 <div class="x" data-d="9">${ic('chat')}Atendimento</div><div class="x" data-d="9">${ic('mega')}Disparo</div><div class="x" data-d="9">${ic('kan')}Funil</div><div class="x" data-d="9">${ic('grid')}Planilha</div><em>copia e cola</em></div>
 <div class="mid"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 28h38M32 14l14 14-14 14"/></svg></div>
-<div class="af"><img src="./assets/logo-on-dark.webp" width="520" height="122" alt="" loading="lazy" decoding="async"><ul><li>Atendimento</li><li>Funil</li><li>Disparo</li><li>Origem do lead</li></ul></div>
+<div class="af"><img src="${AS}/logo-on-dark.webp" width="520" height="122" alt="" loading="lazy" decoding="async"><ul><li>Atendimento</li><li>Funil</li><li>Disparo</li><li>Origem do lead</li></ul></div>
 </div>
 ${ctaBlock('d7', { cls: 'c' })}
 </div>
@@ -495,7 +498,7 @@ ${ctaBlock('d11', { cls: 'c' })}
 <section class="fin" data-par>
 <div class="glow"></div><div class="bub" data-d="-18"></div>
 <div class="w">
-<a class="logo" href="#top" aria-label="Luma Chat"><img src="./assets/logo-white.webp" width="520" height="122" alt="Luma Chat" loading="lazy" decoding="async"></a>
+<a class="logo" href="#top" aria-label="Luma Chat"><img src="${AS}/logo-white.webp" width="520" height="122" alt="Luma Chat" loading="lazy" decoding="async"></a>
 <h2 class="rv">Dois caminhos a partir daqui</h2>
 <div class="wy rv">
 <div class="wa"><b>Continuar como está.</b><p>Conversas espalhadas, follow-up de memória e anúncio gastando sem você saber o que virou venda.</p></div>
@@ -507,7 +510,7 @@ ${ctaBlock('d12-final', { micro: true, c: 'inv lg', cls: 'c' })}
 
   const footer = `
 <footer class="ft"><div class="w">
-<a class="logo" href="#top" aria-label="Luma Chat"><img src="./assets/logo-on-dark.webp" width="520" height="122" alt="Luma Chat" loading="lazy" decoding="async"></a>
+<a class="logo" href="#top" aria-label="Luma Chat"><img src="${AS}/logo-on-dark.webp" width="520" height="122" alt="Luma Chat" loading="lazy" decoding="async"></a>
 <nav aria-label="Links legais"><a href="${APP}/termos">Termos</a><a href="${APP}/privacidade">Privacidade</a><a href="${APP}/exclusao-de-dados">Exclusão de dados</a></nav>
 <p>O Luma Chat é uma ferramenta de atendimento e CRM. Não garante vendas nem resultados: o resultado depende da oferta, do atendimento e do investimento de cada negócio. WhatsApp é marca da Meta Platforms, Inc. O Luma Chat usa a API oficial do WhatsApp Business e não é afiliado, patrocinado nem endossado pela Meta. Os dados exibidos nas imagens desta página são fictícios.</p>
 </div></footer>`;
@@ -515,7 +518,7 @@ ${ctaBlock('d12-final', { micro: true, c: 'inv lg', cls: 'c' })}
   const header = `
 <div id="pg" aria-hidden="true"></div>
 <header class="hd"><div class="w">
-<a class="logo" href="#top" aria-label="Luma Chat, início"><img class="lm" src="./assets/mark.webp" width="160" height="182" alt="" fetchpriority="high"><img class="lf" src="./assets/logo.webp" width="520" height="122" alt="Luma Chat" fetchpriority="high"></a>
+<a class="logo" href="#top" aria-label="Luma Chat, início"><img class="lm" src="${AS}/mark.webp" width="160" height="182" alt="" fetchpriority="high"><img class="lf" src="${AS}/logo.webp" width="520" height="122" alt="Luma Chat" fetchpriority="high"></a>
 <nav class="nav" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#dentro">O que tem dentro</a><a href="#perguntas">Perguntas</a></nav>
 ${cta('header', 'sm')}
 </div></header>`;

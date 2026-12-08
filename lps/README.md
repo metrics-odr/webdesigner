@@ -52,3 +52,14 @@ IMG-01 a IMG-15 são **mockups em HTML/CSS com dados fictícios**, usando os ró
 
 FCP/LCP ≈ 0,5 s, CLS 0, 5 requisições, HTML 90 KB (23 KB gzip) com CSS e JS embutidos.
 Animações usam só `transform`/`opacity`, ficam desligadas com `prefers-reduced-motion` e os efeitos de mouse só rodam em dispositivos com ponteiro fino.
+
+## Modo embutido (servir em `/lp` de outro app)
+
+Gera a LP dentro de um app existente (ex.: `public/lp` do app Next), com links relativos (`/login`) e imagens em caminho absoluto:
+
+```bash
+EMBED_DIR=../luma-chat/public/lp BASE_PATH=/lp ROOT_SLUG=crm APP_ORIGIN= \
+ASSETS_PATH=/lp/crm/assets SITE_URL=https://lumachat-crm.vercel.app node build.mjs
+```
+
+A LP `ROOT_SLUG` sai em `<EMBED_DIR>/index.html`; as imagens em `<EMBED_DIR>/<slug>/assets/`. No app, é preciso reescrever `/lp` para `/lp/index.html` e deixar `/lp` fora do middleware de autenticação.
