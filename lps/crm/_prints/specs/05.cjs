@@ -1,5 +1,7 @@
 // Sem dado pessoal: só recorte do modal (sem o fundo desfocado) e a versão mobile em coluna.
-module.exports={ src:'configurar-etapas-funil.png', name:'05-configurar-etapas', ops:[],
+module.exports={ src:'configurar-etapas-funil.png', name:'05-configurar-etapas', ops:[
+ ...[[241,'3 cards'],[309,'2 cards'],[377,'3 cards'],[445,'2 cards'],[513,'1 card'],[581,'2 cards'],[649,'4 cards']].map(([y,s])=>['text',638.8,y,s,{color:'rgb(108,107,122)',align:'right',fit:['2 cards',45],bg:[585,y-10,56,20,'#fff']}]),
+],
 mobile:{
  desktop:{w:610,h:722,scale:2,bg:'transparent',items:[{s:[101,43,610,722],d:[0,0],k:1,r:12,m:0}]},
  mobile:(()=>{const it=[],sh=[],K=.86;

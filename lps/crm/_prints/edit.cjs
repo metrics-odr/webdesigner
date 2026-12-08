@@ -54,7 +54,7 @@ const fs = require('fs'), path = require('path');
         const [X, Y, W, H, fn] = a; const f = new Function('r', 'g', 'b', fn); const d = x.getImageData(X, Y, W, H);
         for (let i = 0; i < d.data.length; i += 4) { const n = f(d.data[i], d.data[i + 1], d.data[i + 2]); if (n) { d.data[i] = n[0]; d.data[i + 1] = n[1]; d.data[i + 2] = n[2]; } }
         x.putImageData(d, X, Y); }
-      else if (t === 'copy') { const [sx, sy, w, h, dx, dy] = a; x.drawImage(c, sx, sy, w, h, dx, dy, w, h); }
+      else if (t === 'copy') { const [sx, sy, w, h, dx, dy] = a; const tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h; tmp.getContext('2d').drawImage(c, sx, sy, w, h, 0, 0, w, h); x.drawImage(tmp, dx, dy); }
     }
     const out = { full: c.toDataURL('image/png'), __sz: JSON.stringify(window.__sz || []) };
     for (const [n, [X, Y, W, H, S]] of Object.entries(crops || {})) {

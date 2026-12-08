@@ -32,6 +32,8 @@ ops:[
  ['text',940,587.3,'Camila Duarte',{color:K,fit:['Eduardo Mezzavilla Pessoal',212],bg:[935,574,225,26,'#fff']}],
  ['text',940,696,'@camiladuarte',{color:K,fit:['@eduardosmrm',124.7],bg:[935,683,150,26,'#fff']}],
  ['text',923.3,741.3,'+5511987654321',{color:K,fit:['+558194880092',134.7],bg:[920,730,170,22,'#fff']}],
+ ['text',965.5,434,'1.800,00',{color:K,size:17.4,bg:[960,420,100,28,'#fff']}],
+ ['text',940,641,'camila.duarte@gmail.com',{color:K,fit:['Camila Duarte',107],bg:[936,626,215,30,'#fff']}],
 ],
 crops:{ desktop:[0,0,1188,904,1], ficha:[763,0,425,904,1] },
 mobile:{ conversa:(()=>{const it=[

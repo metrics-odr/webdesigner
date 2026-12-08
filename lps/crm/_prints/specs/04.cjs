@@ -22,6 +22,7 @@ ops:[
  ['rect',340,505,44,44,W], ['avatar',358.7,524,17.5,'#eeeafd','AD',P,13],
  ['text',384.7,524,'Atelier Demo',{weight:500,color:K,fit:['Eduardo Mezzavilla',139],bg:[382,512,170,24,W]}],
  ['text',734,517.3,'+55 11 3000-1234',{weight:500,color:K,fit:['+55 81 7904-1165',125],bg:[732,506,170,22,W]}],
+ ['text',1110.5,518,'10.000 contatos / 24 horas',{weight:500,color:K,fit:['250 contatos / 24 horas',175],bg:[1108,506,230,24,W]}],
  ['text',340.7,636.7,'1182746503928174',{weight:500,color:K,fit:['1718010873667836',138],bg:[338,625,170,22,W]}],
 ],
 crops:{ desktop:[0,0,1910,876,1], card:[300,100,1590,740,1] },
